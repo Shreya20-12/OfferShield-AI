@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Checker | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .email-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .email-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .email-card h2 {
+            color: #7138c8;
+            margin-bottom: 12px;
+        }
+
+        .email-card label {
+            display: block;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+
+        .email-card input,
+        .email-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .email-card textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .email-card button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #7138c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .email-card button:hover {
+            background: #5726a5;
+        }
+
+        .email-note {
+            color: #666;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+            <a href="/email-checker">Email Checker</a>
+        </div>
+
+    </nav>
+
+    <div class="email-container">
+
+        <div class="email-card">
+
+            <h2>Email Scam Detector</h2>
+
+            <p>
+                Check suspicious job emails and identify
+                possible recruitment scam warning signs.
+            </p>
+
+            <form action="/email-checker" method="POST">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Sender Email Address</label>
+
+                <input type="email" name="sender_email" placeholder="example@company.com" required>
+
+                <label>Email Subject</label>
+
+                <input type="text" name="email_subject" placeholder="Enter email subject">
+
+                <label>Email Message</label>
+
+                <textarea name="email_message" placeholder="Paste the complete email message here..."
+                    required></textarea>
+
+                <button type="submit">
+                    Check Email Safety
+                </button>
+
+            </form>
+
+            <p class="email-note">
+                Your email content is processed locally by this
+                prototype. Do not paste passwords, OTPs or sensitive
+                personal information.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

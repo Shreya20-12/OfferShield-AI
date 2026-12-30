@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Welcome | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #faf7ff, #ffffff, #f1eaff);
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .welcome-nav {
+            width: 100%;
+            min-height: 75px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 15px 7%;
+        }
+
+        .welcome-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .welcome-buttons a,
+        .main-buttons a {
+            text-decoration: none;
+        }
+
+        .welcome-buttons button {
+            padding: 12px 24px;
+            border: 1px solid #ddcff2;
+            border-radius: 8px;
+            background: #eee5ff;
+            color: #68429b;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .welcome-buttons .signup {
+            background: #e2d2fa;
+        }
+
+        /* LARGE WELCOME BOX */
+
+        .welcome-content {
+            width: 90%;
+            max-width: 1100px;
+            min-height: 530px;
+            margin: auto;
+            padding: 75px 65px;
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background: linear-gradient(135deg, #ffffff, #f6efff);
+            border: 1px solid #e5d7fa;
+            border-radius: 28px;
+
+            box-shadow: 0 14px 40px rgba(145, 105, 200, 0.14);
+
+            animation: boxAppear 1s ease;
+        }
+
+        @keyframes boxAppear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-badge {
+            display: inline-block;
+            background: #efe5ff;
+            color: #8055b5;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            border: 1px solid #e4d4fa;
+        }
+
+        .welcome-content h1 {
+            font-size: 50px;
+            color: #514064;
+            margin-bottom: 25px;
+        }
+
+        .welcome-content h1 span {
+            color: #a477e5;
+        }
+
+        .welcome-content p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #756b80;
+            max-width: 780px;
+            margin: 0 auto 35px;
+        }
+
+        .main-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .main-button {
+            padding: 15px 35px;
+            border: 1px solid #ddcff2;
+            border-radius: 9px;
+            background: #eaddfa;
+            color: #68429b;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-buttons a:nth-child(2) .main-button {
+            background: #f1eaff;
+        }
+
+        .main-button:hover,
+        .welcome-buttons button:hover {
+            background: #d9c5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(145, 105, 200, 0.15);
+        }
+
+        .welcome-footer {
+            margin-top: 45px;
+            color: #9589a3;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 600px) {
+
+            .welcome-nav {
+                padding: 15px;
+            }
+
+            .welcome-content {
+                width: 92%;
+                min-height: 480px;
+                padding: 40px 20px;
+                margin: 20px auto;
+            }
+
+            .welcome-content h1 {
+                font-size: 32px;
+            }
+
+            .welcome-content p {
+                font-size: 15px;
+            }
+
+            .main-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .main-button {
+                width: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="welcome-nav">
+
+        <div class="welcome-buttons">
+
+            <a href="/login">
+                <button type="button">Login</button>
+            </a>
+
+            <a href="/register">
+                <button type="button" class="signup">Sign Up</button>
+            </a>
+
+        </div>
+
+    </nav>
+
+    <section class="welcome-content">
+
+        <span class="welcome-badge">
+            AI POWERED CAREER PROTECTION
+        </span>
+
+        <h1>
+            Welcome to <span>OfferShield AI</span>
+        </h1>
+
+        <p>
+            Your career safety matters.
+            Identify suspicious job offers, check resumes,
+            analyze recruitment emails and protect yourself
+            from common job scams with OfferShield AI.
+        </p>
+
+        <div class="main-buttons">
+
+            <a href="/register">
+                <button class="main-button" type="button">
+                    Get Started
+                </button>
+            </a>
+
+            <a href="/login">
+                <button class="main-button" type="button">
+                    Login to Continue
+                </button>
+            </a>
+
+        </div>
+
+        <div class="welcome-footer">
+            Your Career. Your Safety. Your Future.
+            <br>
+            © 2026 OfferShield AI
+        </div>
+
+    </section>
+
+</body>
+
+</html>

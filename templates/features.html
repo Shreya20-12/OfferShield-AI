@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Features | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fcfaff;
+            font-family: Arial, sans-serif;
+            color: #382653;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 3px 15px rgba(70, 40, 100, 0.07);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #39245b;
+        }
+
+        .logo span {
+            color: #9865d5;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #514365;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            text-decoration: none;
+            background: #eee4fa;
+            color: #633b91;
+            padding: 11px 23px;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 55px 20px 30px;
+        }
+
+        .page-heading .label {
+            display: inline-block;
+            background: #eee3fa;
+            color: #67418e;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .page-heading h1 {
+            font-size: 38px;
+            color: #39245b;
+            margin: 22px 0 12px;
+        }
+
+        .page-heading h1 span {
+            color: #9865d5;
+        }
+
+        .page-heading p {
+            color: #62556f;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .features-container {
+            max-width: 1150px;
+            margin: 20px auto 60px;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            display: block;
+            text-decoration: none;
+            background: white;
+            border: 1px solid #eee3f8;
+            border-radius: 18px;
+            padding: 30px 24px;
+            min-height: 205px;
+            box-shadow: 0 7px 20px rgba(70, 40, 100, 0.06);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            border-color: #cdb1eb;
+            box-shadow: 0 12px 25px rgba(105, 65, 150, 0.13);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1e8fc;
+            border-radius: 14px;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: #39245b;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .feature-card p {
+            color: #71667e;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .card-action {
+            display: inline-block;
+            color: #8753bd;
+            font-weight: bold;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .back-section {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 13px 28px;
+            background: #e9def7;
+            color: #56347c;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #766b82;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/explore-features">Explore Features</a>
+        </div>
+
+        <a href="/logout" class="logout-btn">Logout</a>
+
+    </nav>
+
+    <section class="page-heading">
+
+        <div class="label">YOUR CAREER PROTECTION TOOLS</div>
+
+        <h1>Explore Our <span>Features</span></h1>
+
+        <p>
+            Choose a smart tool to improve your career safety
+            and make better job decisions.
+        </p>
+
+    </section>
+
+    <section class="features-container">
+
+        <a href="/resume-checker" class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Resume Checker</h3>
+            <p>Analyze your resume and discover skills and areas for improvement.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+        <a href="/job-matching" class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Job Description Matching</h3>
+            <p>Compare your resume with job descriptions and find matching skills.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+        <a href="/email-checker" class="feature-card">
+            <div class="feature-icon">📧</div>
+            <h3>Email Checker</h3>
+            <p>Check suspicious recruitment emails and identify possible warning signs.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+        <a href="/company-checker" class="feature-card">
+            <div class="feature-icon">🏢</div>
+            <h3>Company Verification</h3>
+            <p>Check company information and compare website and email domains.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+        <a href="/job-fraud-detector" class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Job Fraud Detector</h3>
+            <p>Identify suspicious job offers and possible recruitment fraud.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+        <a href="/offer-letter-checker" class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>Offer Letter Checker</h3>
+            <p>Upload an offer letter PDF and check for common warning signs.</p>
+            <span class="card-action">Explore Tool →</span>
+        </a>
+
+    </section>
+
+    <div class="back-section">
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <footer class="footer">
+        © 2026 OfferShield AI. All Rights Reserved.
+    </footer>
+
+</body>
+
+</html>

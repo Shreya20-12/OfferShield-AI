@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Matching | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .match-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 25px;
+        }
+
+        .match-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .match-card h2 {
+            color: #7138c8;
+            margin-bottom: 12px;
+        }
+
+        .match-card label {
+            display: block;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+
+        .match-card input[type="file"],
+        .match-card textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .match-card textarea {
+            min-height: 200px;
+            resize: vertical;
+        }
+
+        .match-card button {
+            margin-top: 20px;
+            padding: 13px 25px;
+            background: #7138c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">OfferShield <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+        </div>
+
+    </nav>
+
+    <div class="match-container">
+
+        <div class="match-card">
+
+            <h2>Job Description Matching</h2>
+
+            <p>
+                Compare your resume with a job description
+                and discover your matching skills.
+            </p>
+
+            <form action="/job-matching" method="POST" enctype="multipart/form-data">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Upload Your Resume (PDF)</label>
+
+                <input type="file" name="resume" accept=".pdf" required>
+
+                <label>Paste Job Description</label>
+
+                <textarea name="job_description" placeholder="Paste the complete job description here..."
+                    required></textarea>
+
+                <button type="submit">
+                    Match My Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offer Letter Analysis | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-box {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .result-box h1 {
+            text-align: center;
+            color: #7138c8;
+        }
+
+        .details {
+            background: #f7f2ff;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .risk {
+            text-align: center;
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f7f2ff;
+        }
+
+        .risk h2 {
+            color: #7138c8;
+        }
+
+        .warning-list {
+            background: #fff8e8;
+            padding: 20px 35px;
+            border-radius: 10px;
+        }
+
+        .warning-list li {
+            margin: 10px 0;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 22px;
+            background: #7138c8;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .note {
+            margin-top: 25px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="result-box">
+
+        <h1>Offer Letter Analysis Result</h1>
+
+        <div class="details">
+            <p><strong>File Name:</strong> {{ file_name }}</p>
+        </div>
+
+        <div class="risk">
+            <h2>{{ risk_level }}</h2>
+            <h1>{{ risk_score }}%</h1>
+            <p>Warning Indicator Score</p>
+        </div>
+
+        <h3>Detected Warning Signs</h3>
+
+        <ul class="warning-list">
+            {% for warning in warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+        </ul>
+
+        <p class="note">
+            This is a basic PDF keyword screening tool.
+            The score is not the probability that an offer is fake.
+            A low score does not prove that the offer is genuine.
+            Always verify the employer through official contact details.
+        </p>
+
+        <a href="/offer-letter-checker" class="back-button">
+            Check Another Offer Letter
+        </a>
+
+        <a href="/" class="back-button">
+            Home
+        </a>
+
+    </div>
+
+</body>
+
+</html>

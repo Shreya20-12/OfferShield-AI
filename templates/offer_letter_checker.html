@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offer Letter Checker | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .checker-box {
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .checker-box h1 {
+            color: #7138c8;
+            text-align: center;
+        }
+
+        .checker-box p {
+            text-align: center;
+            color: #666;
+        }
+
+        .checker-box label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .checker-box input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .checker-box button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #7138c8;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .checker-box button:hover {
+            background: #5725a5;
+        }
+
+        .note {
+            font-size: 13px;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+            <a href="/email-checker">Email Checker</a>
+            <a href="/company-checker">Company Verify</a>
+        </div>
+    </nav>
+
+    <div class="checker-box">
+
+        <h1>Offer Letter Checker</h1>
+
+        <p>
+            Upload your job offer letter PDF
+            to check for common warning signs.
+        </p>
+
+        <form method="POST" action="/offer-letter-checker" enctype="multipart/form-data">
+
+            <!-- CSRF Security Token -->
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Select Offer Letter (PDF)</label>
+
+            <input type="file" name="offer_letter" accept=".pdf,application/pdf" required>
+
+            <button type="submit">
+                Analyze Offer Letter
+            </button>
+
+        </form>
+
+        <p class="note">
+            Note: This tool checks basic warning indicators.
+            It cannot officially verify an employer or offer letter.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

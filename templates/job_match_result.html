@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Match Result | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .score {
+            font-size: 55px;
+            font-weight: bold;
+            color: #7138c8;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skills-grid ul,
+        .suggestion-list {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .result-buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .result-buttons a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 22px;
+            background: #7138c8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 18px;
+            accent-color: #7138c8;
+            margin-top: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">OfferShield <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+        </div>
+
+    </nav>
+
+    <div class="result-container">
+
+        <div class="result-card">
+
+            <h2 style="text-align:center;">
+                Job Description Match Result
+            </h2>
+
+            <div class="score">{{ match_score }}%</div>
+
+            <p style="text-align:center;">
+                Job Skills Keyword Match
+            </p>
+
+            <progress class="progress-bar" value="{{ match_score }}" max="100">
+            </progress>
+
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="result-card">
+
+                <h3 style="color:green;">Matching Skills</h3>
+
+                <ul>
+                    {% if matching_skills %}
+                    {% for skill in matching_skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                    {% else %}
+                    <li>No matching skills found.</li>
+                    {% endif %}
+                </ul>
+
+            </div>
+
+            <div class="result-card">
+
+                <h3 style="color:#c0392b;">Missing Skills</h3>
+
+                <ul>
+                    {% if missing_skills %}
+                    {% for skill in missing_skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                    {% else %}
+                    <li>No missing demo skills found.</li>
+                    {% endif %}
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3 style="color:#7138c8;">
+                Skills Detected in Job Description
+            </h3>
+
+            <ul>
+                {% if job_skills %}
+                {% for skill in job_skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+                {% else %}
+                <li>No skills from our demo database were detected.</li>
+                {% endif %}
+            </ul>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3 style="color:#7138c8;">
+                Resume Improvement Suggestions
+            </h3>
+
+            <ul class="suggestion-list">
+                {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Important Note</h3>
+
+            <p style="color:#666; font-size:13px; line-height:1.6;">
+                This percentage measures keyword overlap using
+                the current demo skills database. It is not a
+                professional ATS score and does not guarantee
+                selection. Add only skills you genuinely know.
+            </p>
+
+        </div>
+
+        <div class="result-buttons">
+
+            <a href="/job-matching">Try Another Job</a>
+            <a href="/">Back to Home</a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

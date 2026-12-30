@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Verification Result | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .result-card h2,
+        .result-card h3 {
+            color: #7138c8;
+        }
+
+        .result-card p {
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #f0e8ff;
+            color: #7138c8;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .result-card li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .result-buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .result-buttons a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 22px;
+            background: #7138c8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .note {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+            <a href="/email-checker">Email Checker</a>
+            <a href="/company-checker">Company Verify</a>
+        </div>
+
+    </nav>
+
+    <div class="result-container">
+
+        <div class="result-card">
+
+            <h2>Company Verification Report</h2>
+
+            <p>
+                <strong>Company Name:</strong>
+                {{ company_name }}
+            </p>
+
+            <p>
+                <strong>Website URL:</strong>
+                {{ website_url or "Not provided" }}
+            </p>
+
+            <p>
+                <strong>Company Email:</strong>
+                {{ company_email or "Not provided" }}
+            </p>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Domain Analysis</h3>
+
+            <p>
+                <strong>Website Domain:</strong>
+                {{ website_domain or "Not available" }}
+            </p>
+
+            <p>
+                <strong>Email Domain:</strong>
+                {{ email_domain or "Not available" }}
+            </p>
+
+            <p>
+                <strong>Domain Status:</strong>
+            </p>
+
+            <span class="status">
+                {{ domain_status }}
+            </span>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Detected Warning Signs</h3>
+
+            <ul>
+                {% for warning in warnings %}
+                <li>{{ warning }}</li>
+                {% endfor %}
+            </ul>
+
+        </div>
+
+        <div class="result-card">
+
+            <h3>Important Safety Information</h3>
+
+            <p class="note">
+                This tool performs basic URL format, HTTPS
+                and email-domain comparison checks only.
+
+                Matching domains or HTTPS do not prove that
+                a company is genuine or legally registered.
+
+                Always verify company registration, official
+                contact details and job offers independently.
+                Never pay recruitment fees or share OTPs
+                and passwords.
+            </p>
+
+        </div>
+
+        <div class="result-buttons">
+
+            <a href="/company-checker">
+                Verify Another Company
+            </a>
+
+            <a href="/">
+                Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .result-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
+        }
+
+        .score {
+            font-size: 52px;
+            font-weight: bold;
+            color: #7138c8;
+            text-align: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skills-grid ul,
+        .suggestion-list {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        .suggestion-list li {
+            margin-bottom: 8px;
+        }
+
+        .result-buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .result-buttons a {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 22px;
+            background: #7138c8;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .disclaimer {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">OfferShield <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+        </div>
+    </nav>
+
+    <div class="result-container">
+
+        <div class="result-card">
+            <h2 style="text-align:center;">Resume Analysis Result</h2>
+
+            <div class="score">{{ score }}%</div>
+
+            <p style="text-align:center;">
+                Skills Coverage Score (Demo)
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="result-card">
+                <h3 style="color:green;">Skills Found</h3>
+
+                <ul>
+                    {% if found_skills %}
+                    {% for skill in found_skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                    {% else %}
+                    <li>No listed skills found.</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+            <div class="result-card">
+                <h3 style="color:#c0392b;">Skills Not Found</h3>
+
+                <ul>
+                    {% if missing_skills %}
+                    {% for skill in missing_skills %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                    {% else %}
+                    <li>All listed skills were found.</li>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="result-card">
+            <h3 style="color:#7138c8;">Resume Improvement Suggestions</h3>
+
+            <ul class="suggestion-list">
+                {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="result-card">
+            <h3>Important Note</h3>
+
+            <p class="disclaimer">
+                This is a basic keyword coverage estimate based on
+                the current demo skills list. It is not a professional
+                ATS score or a hiring decision. Add only skills that
+                you genuinely know.
+            </p>
+        </div>
+
+        <div class="result-buttons">
+            <a href="/resume-checker">Check Another Resume</a>
+            <a href="/">Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

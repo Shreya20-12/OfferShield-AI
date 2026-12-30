@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Verification | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .company-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .company-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .company-card h2 {
+            color: #7138c8;
+        }
+
+        .company-card label {
+            display: block;
+            margin: 20px 0 10px;
+            font-weight: bold;
+        }
+
+        .company-card input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .company-card button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #7138c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .company-card button:hover {
+            background: #5726a5;
+        }
+
+        .company-note {
+            color: #666;
+            font-size: 13px;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+            <a href="/email-checker">Email Checker</a>
+            <a href="/company-checker">Company Verify</a>
+        </div>
+
+    </nav>
+
+    <div class="company-container">
+
+        <div class="company-card">
+
+            <h2>Company Verification</h2>
+
+            <p>
+                Enter company details to check basic
+                website and email domain information.
+            </p>
+
+            <form action="/company-checker" method="POST">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Company Name</label>
+
+                <input type="text" name="company_name" placeholder="Enter company name" required>
+
+                <label>Official Website URL</label>
+
+                <input type="text" name="website_url" placeholder="https://www.example.com">
+
+                <label>Company Email Address</label>
+
+                <input type="email" name="company_email" placeholder="hr@example.com">
+
+                <button type="submit">
+                    Verify Company
+                </button>
+
+            </form>
+
+            <p class="company-note">
+                This tool performs preliminary checks.
+                Entering company details does not confirm
+                that a company is genuine. Never share passwords,
+                OTPs or banking details.
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

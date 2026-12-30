@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Fraud Detector | OfferShield AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .fraud-container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .fraud-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .fraud-card h2 {
+            color: #7138c8;
+            margin-bottom: 12px;
+        }
+
+        .fraud-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .fraud-card label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .fraud-card input,
+        .fraud-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .fraud-card textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        .fraud-card button {
+            margin-top: 22px;
+            padding: 13px 25px;
+            background: #7138c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .fraud-card button:hover {
+            background: #5726a5;
+        }
+
+        .safety-note {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f5efff;
+            border-radius: 8px;
+            color: #555;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            OfferShield <span>AI</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/resume-checker">Resume Checker</a>
+            <a href="/job-matching">Job Matching</a>
+            <a href="/email-checker">Email Checker</a>
+            <a href="/company-checker">Company Verify</a>
+        </div>
+
+    </nav>
+
+    <div class="fraud-container">
+
+        <div class="fraud-card">
+
+            <h2>Job Fraud Detector</h2>
+
+            <p>
+                Check job offers and job descriptions
+                for common recruitment scam warning signs.
+            </p>
+
+            <form action="/job-fraud-detector" method="POST">
+
+                <!-- CSRF Security Token -->
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Company Name</label>
+
+                <input type="text" name="company_name" placeholder="Enter company name" required>
+
+                <label>Job Title</label>
+
+                <input type="text" name="job_title" placeholder="Example: Software Developer" required>
+
+                <label>Job Description / Offer Details</label>
+
+                <textarea name="job_description"
+                    placeholder="Paste the complete job description or offer message here..." required></textarea>
+
+                <button type="submit">
+                    Analyze Job Offer
+                </button>
+
+            </form>
+
+            <div class="safety-note">
+                <strong>Safety Note:</strong>
+                This tool checks common scam indicators.
+                Its result is only a preliminary assessment
+                and cannot confirm whether a job is genuine.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
