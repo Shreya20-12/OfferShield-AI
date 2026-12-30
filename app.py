@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, send_from_directory
 from werkzeug.utils import secure_filename
 from pypdf import PdfReader
 from urllib.parse import urlparse
@@ -37,6 +37,15 @@ app.register_blueprint(auth)
 
 # Create Database
 create_users_table()
+
+
+# Google Search Console Verification
+@app.route("/google3f8d99ae13f256f8.html")
+def google_site_verification():
+    return send_from_directory(
+        app.root_path,
+        "google3f8d99ae13f256f8.html"
+    )
 
 
 # Login Required
